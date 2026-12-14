@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="ms" class="scroll-smooth">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vortex AI | Staf Perakaunan Digital Autonomi & Rekod Resit Pintar</title>
-  <meta name="description" content="AI-driven autonomous receipt and expense tracking. Snap receipts via Telegram, auto-extract data into balanced Google Sheets in 5 seconds." />
+  <title>OpsDuct | Keep Receipts Organized Before Month-End Reconciliation</title>
+  <meta name="description" content="Snap paper receipts in Telegram or forward email bills. AI extracts date, vendor, tax, amount, and expense category into clean monthly Google Sheets in 3 seconds. $9/month flat." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -21,10 +21,6 @@
             brand: {
               50: '#F0F9FF', 100: '#E0F2FE', 200: '#BAE6FD', 400: '#38BDF8',
               500: '#0EA5E9', 600: '#0284C7', 700: '#0369A1', 900: '#0C4A6E',
-            },
-            slate: {
-              850: '#151F32',
-              950: '#0B0F19',
             }
           }
         }
@@ -34,829 +30,549 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
     body { background-color: #F8FAFC; color: #0F172A; }
-    .surface-card { background-color: #FFFFFF; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -2px rgba(0, 0, 0, 0.03); transition: all 0.3s ease; }
-    .surface-card:hover { border-color: #CBD5E1; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.07), 0 4px 6px -4px rgba(0, 0, 0, 0.04); }
-    .hero-card { background-color: #FFFFFF; border: 2px solid #0EA5E9; box-shadow: 0 12px 24px -4px rgba(14, 165, 233, 0.15); transition: all 0.3s ease; }
-    @keyframes botFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
-    .animate-bot-float { animation: botFloat 3s ease-in-out infinite; }
-    .animate-bot-float-delayed { animation: botFloat 3.3s ease-in-out infinite 0.4s; }
-    @keyframes shadowPulse { 0%, 100% { transform: scaleX(1); opacity: 0.25; } 50% { transform: scaleX(0.75); opacity: 0.12; } }
-    .animate-shadow-pulse { animation: shadowPulse 3s ease-in-out infinite; }
-    @keyframes botWave { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-8deg); } }
-    .animate-bot-wave { transform-origin: bottom center; animation: botWave 2s ease-in-out infinite; }
+
+    .surface-card {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -2px rgba(0, 0, 0, 0.03);
+      transition: all 0.25s ease;
+    }
+    .surface-card:hover {
+      border-color: #CBD5E1;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 20px -4px rgba(15, 23, 42, 0.07);
+    }
+    .hero-card {
+      background-color: #FFFFFF;
+      border: 2px solid #0EA5E9;
+      box-shadow: 0 18px 36px -8px rgba(14, 165, 233, 0.18);
+      transition: all 0.25s ease;
+    }
+
+    /* Mascot Animations */
+    @keyframes botFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-bot-float { animation: botFloat 3.2s ease-in-out infinite; }
+
+    @keyframes shadowPulse {
+      0%, 100% { transform: scaleX(1); opacity: 0.24; }
+      50% { transform: scaleX(0.72); opacity: 0.11; }
+    }
+    .animate-shadow-pulse { animation: shadowPulse 3.2s ease-in-out infinite; }
+
+    @keyframes botWave {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-12deg); }
+    }
+    .animate-bot-wave {
+      transform-origin: 90px 78px;
+      animation: botWave 2.1s ease-in-out infinite;
+    }
+
+    @keyframes eyeBlink {
+      0%, 44%, 48%, 94%, 100% { transform: scaleY(1); }
+      46%, 96% { transform: scaleY(0.12); }
+    }
+    .animate-eye-blink {
+      transform-origin: center 48px;
+      animation: eyeBlink 4.2s ease-in-out infinite;
+    }
+
+    @keyframes scanLaser {
+      0%, 100% { transform: translateY(0px); opacity: 0.95; }
+      50% { transform: translateY(20px); opacity: 0.6; }
+    }
+    .animate-scan-laser { animation: scanLaser 1.8s ease-in-out infinite; }
+
+    @keyframes floatReceipt {
+      0%, 100% { transform: translateY(0px) rotate(-4deg); }
+      50% { transform: translateY(-5px) rotate(2deg); }
+    }
+    .animate-float-receipt {
+      transform-origin: center;
+      animation: floatReceipt 2.6s ease-in-out infinite;
+    }
+
     @keyframes jumpJoy {
       0%, 100% { transform: translateY(0) scale(1, 1); }
-      25% { transform: translateY(-22px) scale(0.95, 1.08) rotate(3deg); }
-      50% { transform: translateY(0) scale(1.05, 0.95); }
-      75% { transform: translateY(-16px) scale(0.97, 1.04) rotate(-3deg); }
+      25% { transform: translateY(-24px) scale(0.95, 1.08) rotate(4deg); }
+      50% { transform: translateY(0) scale(1.06, 0.94); }
+      75% { transform: translateY(-16px) scale(0.97, 1.04) rotate(-4deg); }
     }
     .jumping-joy { animation: jumpJoy 0.45s ease-in-out infinite !important; }
-
-    /* Default (BM) */
-    [data-i18n-en], [data-i18n-zh] { display: none; }
-
-    /* English */
-    .lang-en [data-i18n-ms], .lang-en [data-i18n-zh] { display: none !important; }
-    .lang-en [data-i18n-en] { display: inline !important; }
-    .lang-en blockquote[data-i18n-en], .lang-en div[data-i18n-en], .lang-en p[data-i18n-en], 
-    .lang-en h1[data-i18n-en], .lang-en h2[data-i18n-en], .lang-en h3[data-i18n-en], 
-    .lang-en h4[data-i18n-en], .lang-en span.block[data-i18n-en], .lang-en li[data-i18n-en] { display: block !important; }
-
-    /* Mandarin Chinese */
-    .lang-zh [data-i18n-ms], .lang-zh [data-i18n-en] { display: none !important; }
-    .lang-zh [data-i18n-zh] { display: inline !important; }
-    .lang-zh blockquote[data-i18n-zh], .lang-zh div[data-i18n-zh], .lang-zh p[data-i18n-zh], 
-    .lang-zh h1[data-i18n-zh], .lang-zh h2[data-i18n-zh], .lang-zh h3[data-i18n-zh], 
-    .lang-zh h4[data-i18n-zh], .lang-zh span.block[data-i18n-zh], .lang-zh li[data-i18n-zh] { display: block !important; }
   </style>
 </head>
-<body id="page-body" class="font-sans antialiased selection:bg-brand-500 selection:text-white">
+<body class="font-sans antialiased selection:bg-brand-500 selection:text-white">
 
   <!-- ================= TOP NAVIGATION ================= -->
   <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
-    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+    <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
       <!-- Brand Logo -->
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-600 flex items-center justify-center font-extrabold text-white shadow-md shadow-brand-500/20">V</div>
-        <div class="flex flex-col">
-          <span class="text-xl font-extrabold tracking-tight text-slate-900">VORTEX<span class="text-brand-600">.AI</span></span>
-          <span class="text-[10px] font-mono tracking-widest text-slate-500 uppercase -mt-0.5 font-semibold" data-i18n-ms>Perakaunan Digital Autonomi</span>
-          <span class="text-[10px] font-mono tracking-widest text-slate-500 uppercase -mt-0.5 font-semibold" data-i18n-en>Autonomous Digital Accounting</span>
-          <span class="text-[10px] font-mono tracking-widest text-slate-500 uppercase -mt-0.5 font-semibold" data-i18n-zh>自主智能数字会计</span>
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-emerald-500 flex items-center justify-center font-black text-white shadow-md shadow-brand-500/20">
+          O
         </div>
-      </div>
+        <div class="flex flex-col">
+          <span class="text-xl font-extrabold tracking-tight text-slate-900">Ops<span class="text-brand-600">Duct</span></span>
+          <span class="text-[10px] font-mono tracking-widest text-slate-500 uppercase -mt-0.5 font-semibold">Automated Receipt Ops</span>
+        </div>
+      </a>
 
       <!-- Center Nav Links -->
       <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
-        <a href="#work-showcase" class="hover:text-brand-600 transition-colors">
-          <span data-i18n-ms>Bukti Hasil Kerja</span>
-          <span data-i18n-en>Output Showcase</span>
-          <span data-i18n-zh>功能实证</span>
-        </a>
-        <a href="#pricing" class="hover:text-brand-600 transition-colors">
-          <span data-i18n-ms>Pilihan Pakej</span>
-          <span data-i18n-en>Hiring Tiers</span>
-          <span data-i18n-zh>价格配套</span>
-        </a>
+        <a href="#demo" class="hover:text-brand-600 transition-colors">Live Demo</a>
+        <a href="#how-it-works" class="hover:text-brand-600 transition-colors">How It Works</a>
+        <a href="#pricing" class="hover:text-brand-600 transition-colors">Pricing</a>
+        <a href="#suite" class="hover:text-brand-600 transition-colors">Coming Soon</a>
       </nav>
 
-      <!-- Right Actions & Trilingual Switcher -->
-      <div class="flex items-center gap-3">
-        <!-- Language Switcher Toggle -->
-        <div class="flex items-center bg-slate-100 p-1 rounded-lg border border-slate-200">
-          <button id="btn-lang-ms" onclick="switchLanguage('ms')" class="px-2 py-1 text-xs font-bold rounded-md bg-white text-brand-600 shadow-sm transition-all flex items-center gap-1">
-            <span>🇲🇾 BM</span>
-          </button>
-          <button id="btn-lang-en" onclick="switchLanguage('en')" class="px-2 py-1 text-xs font-bold rounded-md text-slate-500 hover:text-slate-800 transition-all flex items-center gap-1">
-            <span>🇬🇧 EN</span>
-          </button>
-          <button id="btn-lang-zh" onclick="switchLanguage('zh')" class="px-2 py-1 text-xs font-bold rounded-md text-slate-500 hover:text-slate-800 transition-all flex items-center gap-1">
-            <span>🇨🇳 中文</span>
-          </button>
-        </div>
-        <a href="#pricing" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white bg-brand-600 hover:bg-brand-700 rounded-lg shadow-sm hover:shadow-md transition-all">
-          <span data-i18n-ms>Pilih Pakej (RM39)</span>
-          <span data-i18n-en>Deploy Starter (RM39)</span>
-          <span data-i18n-zh>立即启用 (RM39)</span>
-        </a>
-      </div>
+      <!-- Right CTA -->
+      <a href="#pricing" class="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white bg-brand-600 hover:bg-brand-700 rounded-lg shadow-sm hover:shadow-md transition-all">
+        <span>Start — $9/mo</span>
+        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+      </a>
     </div>
   </header>
 
   <!-- ================= HERO SECTION ================= -->
-  <section class="relative pt-16 pb-20 px-6 text-center bg-gradient-to-b from-white via-slate-50 to-slate-100 border-b border-slate-200">
+  <section class="relative pt-14 pb-16 px-6 text-center bg-gradient-to-b from-white via-slate-50 to-slate-100 border-b border-slate-200">
     <div class="max-w-4xl mx-auto">
-      <!-- Core Version Tag -->
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 border border-brand-200 text-xs font-semibold text-brand-700 mb-8 shadow-sm">
-        <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
-        <span data-i18n-ms>Vortex AI Core v3.0 • Staf Perakaunan Digital Autonomi</span>
-        <span data-i18n-en>Vortex AI Core v3.0 • Autonomous Accounting Employee</span>
-        <span data-i18n-zh>Vortex AI Core v3.0 • 24小时全自动数字会计员工</span>
+      <!-- Live Badge -->
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 border border-brand-200 text-xs font-semibold text-brand-700 mb-6 shadow-sm">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span>OpsDuct Receipts • Zero App Logins • Tax-Ready Google Sheets</span>
       </div>
 
-      <!-- Main Headline -->
-      <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.15] mb-6">
-        <span data-i18n-ms>Gajikan Jurukira AI Pintar Anda.</span>
-        <span data-i18n-en>Hire an Autonomous AI Accountant.</span>
-        <span data-i18n-zh>聘请您的全自动 AI 数字会计员工。</span>
-        <br/>
-        <span class="bg-clip-text text-transparent bg-gradient-to-r from-brand-600 via-indigo-600 to-slate-800">
-          <span data-i18n-ms>Sifar Data Manual. 100% Lejar Berimbang.</span>
-          <span data-i18n-en>Zero Manual Entry. 100% Balanced Books.</span>
-          <span data-i18n-zh>零手动录入。100% 账目实时平衡。</span>
+      <!-- Headline -->
+      <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.12] mb-6">
+        Keep Receipts Organized Before
+        <br class="hidden sm:inline" />
+        <span class="bg-clip-text text-transparent bg-gradient-to-r from-brand-600 via-indigo-600 to-emerald-600">
+          Month-End Reconciliation.
         </span>
       </h1>
 
-      <!-- Subtitle Description -->
-      <p class="text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed mb-10" data-i18n-ms>
-        Hentikan kemasukan resit secara manual atau meneka baki perbelanjaan. Hantar foto resit terus melalui Telegram—Vortex AI mengekstrak data serta-merta dan menyegerakkannya terus ke Google Sheets anda dalam 5 saat. Boleh diedit manual bila-bila masa!
-      </p>
-      <p class="text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed mb-10" data-i18n-en>
-        Stop typing receipts manually or losing track of daily costs. Simply snap and send bills via Telegram—Vortex AI extracts details instantly and syncs live to your Google Sheet in 5 seconds. 100% editable anytime!
-      </p>
-      <p class="text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed mb-10" data-i18n-zh>
-        告别手动输入收据和账单整理烦恼。只需通过 Telegram 拍照发送日常发票与单据，Vortex AI 即刻在5秒内自动提取明细并无缝同步至专属 Google 表格。随时支持手动自由编辑！
+      <!-- Subtitle -->
+      <p class="text-base sm:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed mb-8">
+        Snap paper receipts in Telegram or forward email bills—AI extracts the date, vendor, tax, amount, and expense category into clean monthly Google Sheets in <strong>3 seconds</strong>.
       </p>
 
-      <!-- CTA Buttons -->
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+      <!-- Hero Actions -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
         <a href="#pricing" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
-          <span data-i18n-ms>Gajikan Staf Digital (Mulai RM39/bln)</span>
-          <span data-i18n-en>Deploy Autonomous Staff (From RM39/mo)</span>
-          <span data-i18n-zh>聘请 AI 员工（每月仅 RM39 起）</span>
+          <span>Start Now — $9/month</span>
           <i data-lucide="arrow-down" class="w-4 h-4"></i>
         </a>
-        <button onclick="openVoiceflowChat()" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition-all flex items-center justify-center gap-2">
-          <i data-lucide="message-square" class="w-4 h-4 text-brand-600"></i>
-          <span data-i18n-ms>Tanya Pembantu Maya Secara Langsung</span>
-          <span data-i18n-en>Ask Live Virtual Assistant</span>
-          <span data-i18n-zh>咨询在线智能助手</span>
-        </button>
+        <a href="#demo" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition-all flex items-center justify-center gap-2">
+          <i data-lucide="play-circle" class="w-4 h-4 text-brand-600"></i>
+          <span>Watch Demo Video</span>
+        </a>
       </div>
 
       <!-- Trust Badges -->
-      <div class="mt-14 pt-8 border-t border-slate-200/80 flex flex-wrap justify-center items-center gap-8 text-xs font-mono text-slate-500 font-medium">
+      <div class="pt-6 border-t border-slate-200/80 flex flex-wrap justify-center items-center gap-6 sm:gap-10 text-xs font-mono text-slate-500 font-medium">
         <div class="flex items-center gap-2">
-          <i data-lucide="check-check" class="w-4 h-4 text-emerald-600"></i>
-          <span data-i18n-ms>Piawaian Double-Entry Seimbang</span>
-          <span data-i18n-en>Double-Entry Balanced Standard</span>
-          <span data-i18n-zh>复式记账平衡标准</span>
+          <i data-lucide="zap" class="w-4 h-4 text-emerald-600"></i>
+          <span>3-Second AI Extraction</span>
         </div>
         <div class="flex items-center gap-2">
           <i data-lucide="table" class="w-4 h-4 text-brand-600"></i>
-          <span data-i18n-ms>Penyegerakan Google Sheets Pantas</span>
-          <span data-i18n-en>Live Google Sheets Sync</span>
-          <span data-i18n-zh>实时同步 Google 表格</span>
+          <span>Auto-Created Monthly Tabs</span>
         </div>
         <div class="flex items-center gap-2">
           <i data-lucide="shield-check" class="w-4 h-4 text-indigo-600"></i>
-          <span data-i18n-ms>Penyulitan Selamat Stripe 256-bit</span>
-          <span data-i18n-en>Stripe 256-bit Secure Encryption</span>
-          <span data-i18n-zh>Stripe 256位高规格加密支付</span>
+          <span>Stripe 256-Bit Secure Billing</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= WORK ARTIFACT SHOWCASE ================= -->
-  <section id="work-showcase" class="py-20 px-6 max-w-7xl mx-auto">
-    <div class="text-center max-w-3xl mx-auto mb-16">
-      <span class="text-xs font-mono tracking-widest text-brand-600 uppercase font-bold" data-i18n-ms>Bukti Hasil Pengeluaran Sebenar</span>
-      <span class="text-xs font-mono tracking-widest text-brand-600 uppercase font-bold" data-i18n-en>Verifiable Production Output</span>
-      <span class="text-xs font-mono tracking-widest text-brand-600 uppercase font-bold" data-i18n-zh>实际运行产出实证</span>
-      <h2 class="text-3xl font-extrabold text-slate-900 mt-2">
-        <span data-i18n-ms>Lihat Hasil Kerja Automatik Staf AI Anda</span>
-        <span data-i18n-en>See Exactly What Your AI Employee Delivers</span>
-        <span data-i18n-zh>见证您的 AI 会计员工所交付的实际成果</span>
+  <!-- ================= DEMO VIDEO SECTION ================= -->
+  <section id="demo" class="py-16 px-6 max-w-5xl mx-auto">
+    <div class="text-center mb-8">
+      <span class="text-xs font-mono tracking-widest text-brand-600 uppercase font-bold">Live System Output</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+        See OpsDuct Turn a Receipt into a Clean Sheet Row
       </h2>
-      <p class="text-slate-600 text-sm mt-3" data-i18n-ms>Daripada gambar kamera telefon pintar kepada lejar berimbang, rekod Google Sheets dan kawalan edit penuh.</p>
-      <p class="text-slate-600 text-sm mt-3" data-i18n-en>From raw smartphone receipt snapshots to balanced debits, credits, Google Sheets sync, and full editing freedom.</p>
-      <p class="text-slate-600 text-sm mt-3" data-i18n-zh>从手机随手拍摄的纸质单据，瞬间转换为规范借贷科目、Google 表格实时记录与完全自由的编辑控制。</p>
+    </div>
+    <div class="bg-white border border-slate-200 rounded-2xl p-3 sm:p-4 shadow-xl shadow-slate-200/70">
+      <video class="w-full rounded-xl bg-slate-950 aspect-video object-cover" controls playsinline muted loop preload="metadata">
+        <source src="demo.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+    </div>
+  </section>
+
+  <!-- ================= HOW IT WORKS (3 STEPS) ================= -->
+  <section id="how-it-works" class="py-16 px-6 max-w-6xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <span class="text-xs font-mono tracking-widest text-brand-600 uppercase font-bold">Zero Friction Workflow</span>
+      <h2 class="text-3xl font-extrabold text-slate-900 mt-2">
+        3 Steps. No New Apps to Learn.
+      </h2>
+      <p class="text-slate-600 text-sm mt-3">
+        Built for solopreneurs, Airbnb hosts, real estate agents, and solo bookkeepers who hate manual data entry.
+      </p>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
       <!-- Step 1 -->
       <div class="surface-card rounded-2xl p-6 flex flex-col justify-between">
         <div>
-          <div class="w-10 h-10 rounded-xl bg-brand-50 flex items-center justify-center text-brand-600 mb-4 font-bold"><i data-lucide="camera" class="w-5 h-5"></i></div>
-          <span class="text-xs font-mono uppercase text-slate-400 font-bold" data-i18n-ms>Langkah 01: Ekstraksi Data</span>
-          <span class="text-xs font-mono uppercase text-slate-400 font-bold" data-i18n-en>Step 01: Ingestion</span>
-          <span class="text-xs font-mono uppercase text-slate-400 font-bold" data-i18n-zh>步骤 01：数据识别与提取</span>
-          <h3 class="text-lg font-bold text-slate-900 mt-1" data-i18n-ms>OCR Kamera Resit Telegram</h3>
-          <h3 class="text-lg font-bold text-slate-900 mt-1" data-i18n-en>Mobile Camera OCR Parser</h3>
-          <h3 class="text-lg font-bold text-slate-900 mt-1" data-i18n-zh>Telegram 相机 OCR 自动识别</h3>
-          <p class="text-xs text-slate-500 mt-2 mb-4" data-i18n-ms>Rakam foto resit belian fizikal dan terus hantar ke bot Telegram tanpa perlu login portal.</p>
-          <p class="text-xs text-slate-500 mt-2 mb-4" data-i18n-en>Snap crumpled paper receipts and forward straight to Telegram with zero login friction.</p>
-          <p class="text-xs text-slate-500 mt-2 mb-4" data-i18n-zh>随手拍下纸质收据直接发送给 Telegram 机器人，无需繁琐登入任何复杂后台。</p>
+          <div class="w-10 h-10 rounded-xl bg-brand-50 flex items-center justify-center text-brand-600 mb-4">
+            <i data-lucide="camera" class="w-5 h-5"></i>
+          </div>
+          <span class="text-xs font-mono uppercase text-slate-400 font-bold">Step 01: Capture</span>
+          <h3 class="text-lg font-bold text-slate-900 mt-1">Snap in Telegram or Forward Email</h3>
+          <p class="text-xs text-slate-500 mt-2 mb-4">
+            Send a quick photo of any paper receipt via Telegram, or forward digital bills to your private OpsDuct email address.
+          </p>
           <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 font-mono text-xs text-slate-700 space-y-2">
             <div class="text-[10px] text-slate-400 border-b border-slate-200 pb-1.5 flex justify-between">
-              <span>RAW_IMAGE: RECEIPT_KFC.JPG</span>
-              <span class="text-emerald-600 font-bold">ACCURACY: 99.8%</span>
+              <span>INPUT: RECEIPT_PHOTO.JPG</span>
+              <span class="text-emerald-600 font-bold">RECEIVED</span>
             </div>
-            <div class="text-slate-800 font-bold">Vendor: KFC Simpang Ampat</div>
-            <div class="flex justify-between text-slate-600"><span>Cheezy Wedges (2x):</span><span>RM 11.00</span></div>
-            <div class="flex justify-between text-slate-600"><span>15PC Chicken Combo:</span><span>RM 62.70</span></div>
+            <div class="text-slate-800 font-bold">Vendor: Home Depot #4102</div>
+            <div class="flex justify-between text-slate-600"><span>Supplies &amp; Hardware:</span><span>$68.50</span></div>
+            <div class="flex justify-between text-slate-600"><span>Sales Tax:</span><span>$5.20</span></div>
             <div class="border-t border-slate-200 pt-1 flex justify-between font-bold text-slate-900">
-              <span data-i18n-ms>Jumlah Bayaran:</span>
-              <span data-i18n-en>Total Paid:</span>
-              <span data-i18n-zh>实付金额：</span>
-              <span class="text-brand-600">RM 73.70</span>
+              <span>Total Paid:</span>
+              <span class="text-brand-600">$73.70</span>
             </div>
           </div>
         </div>
-        <div class="mt-6 flex items-center gap-2 text-xs font-medium text-brand-600">
+        <div class="mt-5 flex items-center gap-2 text-xs font-medium text-brand-600">
           <i data-lucide="check" class="w-4 h-4"></i>
-          <span data-i18n-ms>Diekstrak dalam 1.2 saat</span>
-          <span data-i18n-en>Parsed in 1.2 seconds</span>
-          <span data-i18n-zh>1.2 秒内自动精准提取</span>
+          <span>Zero portal logins required</span>
         </div>
       </div>
 
       <!-- Step 2 -->
       <div class="surface-card rounded-2xl p-6 flex flex-col justify-between">
         <div>
-          <div class="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-600 mb-4 font-bold"><i data-lucide="book-open" class="w-5 h-5"></i></div>
-          <span class="text-xs font-mono uppercase text-slate-400 font-bold" data-i18n-ms>Langkah 02: Catatan Lejar</span>
-          <span class="text-xs font-mono uppercase text-slate-400 font-bold" data-i18n-en>Step 02: Ledger Posting</span>
-          <span class="text-xs font-mono uppercase text-slate-400 font-bold" data-i18n-zh>步骤 02：复式总账录入</span>
-          <h3 class="text-lg font-bold text-slate-900 mt-1" data-i18n-ms>Jurnal & Lejar Double-Entry</h3>
-          <h3 class="text-lg font-bold text-slate-900 mt-1" data-i18n-en>Double-Entry Journal & Ledger</h3>
-          <h3 class="text-lg font-bold text-slate-900 mt-1" data-i18n-zh>复式记账借贷自动配平</h3>
-          <p class="text-xs text-slate-500 mt-2 mb-4" data-i18n-ms>Transaksi dimasukkan secara automatik ke akaun perbelanjaan dan tunai secara berimbang.</p>
-          <p class="text-xs text-slate-500 mt-2 mb-4" data-i18n-en>Transactions automatically posted into balanced debit and credit expense accounts without error.</p>
-          <p class="text-xs text-slate-500 mt-2 mb-4" data-i18n-zh>每笔支出自动分类至准确会计科目，确保借方与贷方分录绝无误差。</p>
+          <div class="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-600 mb-4">
+            <i data-lucide="cpu" class="w-5 h-5"></i>
+          </div>
+          <span class="text-xs font-mono uppercase text-slate-400 font-bold">Step 02: AI Extraction</span>
+          <h3 class="text-lg font-bold text-slate-900 mt-1">Structured Tax-Ready Fields</h3>
+          <p class="text-xs text-slate-500 mt-2 mb-4">
+            AI instantly parses the date, vendor name, tax amount, net spend, memo, and tax-deductible expense category.
+          </p>
           <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 font-mono text-xs text-slate-700 space-y-2">
             <div class="text-[10px] text-slate-400 border-b border-slate-200 pb-1.5 flex justify-between">
-              <span>JOURNAL ENTRY #018</span>
-              <span class="text-indigo-600 font-bold">BALANCED: YES</span>
+              <span>AI_JSON_PARSER</span>
+              <span class="text-indigo-600 font-bold">3.0 SEC</span>
             </div>
-            <div class="flex justify-between text-slate-800"><span>DR: Staff Meals & Welfare</span><span class="font-bold text-slate-900">RM 73.70</span></div>
-            <div class="flex justify-between text-slate-600 pl-4"><span>CR: Cash on Hand</span><span class="font-bold text-slate-900">RM 73.70</span></div>
+            <div class="flex justify-between"><span>Date:</span><span class="font-bold text-slate-900">2026-12-14</span></div>
+            <div class="flex justify-between"><span>Category:</span><span class="font-bold text-indigo-600">Repairs &amp; Maint.</span></div>
+            <div class="flex justify-between"><span>Tax Extracted:</span><span class="font-bold text-slate-900">$5.20</span></div>
             <div class="border-t border-slate-200 pt-1 flex justify-between text-[11px] text-slate-500">
-              <span data-i18n-ms>Persamaan Lejar:</span>
-              <span data-i18n-en>Equation Check:</span>
-              <span data-i18n-zh>总账平衡核验：</span>
-              <span class="text-emerald-600 font-bold">Debit = Credit (RM 73.70)</span>
+              <span>Target Tab:</span>
+              <span class="text-emerald-600 font-bold">Dec 2026</span>
             </div>
           </div>
         </div>
-        <div class="mt-6 flex items-center gap-2 text-xs font-medium text-indigo-600">
+        <div class="mt-5 flex items-center gap-2 text-xs font-medium text-indigo-600">
           <i data-lucide="check" class="w-4 h-4"></i>
-          <span data-i18n-ms>100% Lejar Berimbang Serta-merta</span>
-          <span data-i18n-en>100% Balanced Ledger Equation</span>
-          <span data-i18n-zh>100% 自动配平借贷平衡</span>
+          <span>Consistent formatting every time</span>
         </div>
       </div>
 
-      <!-- Step 3: FOCUSED ON RECEIPT CATEGORIZATION & EDITABILITY -->
+      <!-- Step 3 -->
       <div class="surface-card rounded-2xl p-6 flex flex-col justify-between">
         <div>
-          <div class="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600 mb-4 font-bold"><i data-lucide="edit-3" class="w-5 h-5"></i></div>
-          <span class="text-xs font-mono uppercase text-slate-400 font-bold" data-i18n-ms>Langkah 03: Fleksibiliti Edit</span>
-          <span class="text-xs font-mono uppercase text-slate-400 font-bold" data-i18n-en>Step 03: Live Editing Freedom</span>
-          <span class="text-xs font-mono uppercase text-slate-400 font-bold" data-i18n-zh>步骤 03：分类归档与自由编辑</span>
-          <h3 class="text-lg font-bold text-slate-900 mt-1" data-i18n-ms>Auto-Kategori & Bebas Edit Manual</h3>
-          <h3 class="text-lg font-bold text-slate-900 mt-1" data-i18n-en>Auto-Category & 100% Editable</h3>
-          <h3 class="text-lg font-bold text-slate-900 mt-1" data-i18n-zh>智能支出分类与随时手动修改</h3>
-          <p class="text-xs text-slate-500 mt-2 mb-4" data-i18n-ms>Data masuk terus ke Google Sheets peribadi anda. Anda bebas ubah amaun, vendor, atau kategori bila-bila masa macam Excel biasa.</p>
-          <p class="text-xs text-slate-500 mt-2 mb-4" data-i18n-en>Data directly populates your personal Google Sheet. You have 100% freedom to modify numbers, vendors, or categories anytime like regular Excel.</p>
-          <p class="text-xs text-slate-500 mt-2 mb-4" data-i18n-zh>数据直达您的专属 Google 表格。您可以像日常使用 Excel 一样，随时随地自由修改金额、商家或重新归类支出。</p>
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600 mb-4">
+            <i data-lucide="edit-3" class="w-5 h-5"></i>
+          </div>
+          <span class="text-xs font-mono uppercase text-slate-400 font-bold">Step 03: Live Google Sheets</span>
+          <h3 class="text-lg font-bold text-slate-900 mt-1">Auto-Monthly Tabs &amp; Live KPIs</h3>
+          <p class="text-xs text-slate-500 mt-2 mb-4">
+            Rows land directly in your personal Google Sheet with live totals—100% editable and ready for month-end reconciliation or your CPA.
+          </p>
           <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 font-mono text-xs text-slate-700 space-y-2">
             <div class="text-[10px] text-slate-400 border-b border-slate-200 pb-1.5 flex justify-between">
-              <span>SHEET_TAB: EXPENSE_LOG</span>
-              <span class="text-emerald-600 font-bold">STATUS: EDITABLE</span>
+              <span>SHEET: DEC 2026</span>
+              <span class="text-emerald-600 font-bold">EDITABLE</span>
             </div>
-            <div class="flex justify-between text-slate-800">
-              <span data-i18n-ms>Kategori Auto:</span>
-              <span data-i18n-en>Auto Category:</span>
-              <span data-i18n-zh>自动分类：</span>
-              <span class="font-bold text-emerald-600">Meals & Welfare</span>
+            <div class="flex justify-between"><span>KPI Dashboard:</span><span class="font-bold text-emerald-600">Live Auto-Sum</span></div>
+            <div class="flex justify-between"><span>Ownership:</span><span class="font-bold text-slate-900">100% Your Sheet</span></div>
+            <div class="flex justify-between"><span>Export Ready:</span><span class="font-bold text-brand-600">CSV / Excel</span></div>
+            <div class="border-t border-slate-200 pt-1 text-[11px] text-slate-500">
+              AI does the typing. You keep full control.
             </div>
-            <div class="flex justify-between text-slate-800">
-              <span data-i18n-ms>Akses Pemilik:</span>
-              <span data-i18n-en>Owner Access:</span>
-              <span data-i18n-zh>权限模式：</span>
-              <span class="font-bold text-slate-900">Full Editor</span>
-            </div>
-            <div class="flex justify-between text-slate-800">
-              <span data-i18n-ms>Penyegerakan:</span>
-              <span data-i18n-en>Live Sync:</span>
-              <span data-i18n-zh>同步耗时：</span>
-              <span class="font-bold text-brand-600">&lt; 5 Saat</span>
-            </div>
-            <div class="border-t border-slate-200 pt-1 text-[11px] text-slate-500" data-i18n-ms>Kawalan: AI menaip data, anda memegang kawalan 100%.</div>
-            <div class="border-t border-slate-200 pt-1 text-[11px] text-slate-500" data-i18n-en>Control: AI handles typing, you retain 100% control.</div>
-            <div class="border-t border-slate-200 pt-1 text-[11px] text-slate-500" data-i18n-zh>掌控权：AI 代劳打字录单，您保留 100% 修改权。</div>
           </div>
         </div>
-        <div class="mt-6 flex items-center gap-2 text-xs font-medium text-emerald-600">
+        <div class="mt-5 flex items-center gap-2 text-xs font-medium text-emerald-600">
           <i data-lucide="check" class="w-4 h-4"></i>
-          <span data-i18n-ms>Sedia diedit terus di Google Sheets</span>
-          <span data-i18n-en>Instantly editable in Google Sheets</span>
-          <span data-i18n-zh>表格随时自由编辑与下载</span>
+          <span>Ready for tax time &amp; reconciliation</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= PRICING / HIRING SECTION ================= -->
-  <section id="pricing" class="py-24 px-6 max-w-7xl mx-auto bg-white border-y border-slate-200">
-    <div class="text-center max-w-3xl mx-auto mb-16">
-      <span class="text-xs font-mono tracking-widest text-brand-600 uppercase font-bold" data-i18n-ms>Pakej Langganan Autonomi</span>
-      <span class="text-xs font-mono tracking-widest text-brand-600 uppercase font-bold" data-i18n-en>Autonomous Staffing Matrix</span>
-      <span class="text-xs font-mono tracking-widest text-brand-600 uppercase font-bold" data-i18n-zh>智能财务配套选择</span>
-      <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">
-        <span data-i18n-ms>Pilih Pakej Jabatan Akaun Digital Anda</span>
-        <span data-i18n-en>Hire Your Digital Accounting Department</span>
-        <span data-i18n-zh>定制您的数字化财务部门配套</span>
+  <!-- ================= SINGLE FLAT PRICING SECTION ================= -->
+  <section id="pricing" class="py-20 px-6 bg-white border-y border-slate-200">
+    <div class="max-w-xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="text-xs font-mono tracking-widest text-brand-600 uppercase font-bold">Simple Transparent Pricing</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">
+          One Flat Price. No Complicated Tiers.
+        </h2>
+        <p class="text-slate-600 text-sm mt-3">
+          Stop paying $35–$79/month for bloated accounting software when you just need receipts cleanly logged.
+        </p>
+      </div>
+
+      <!-- Single Pricing Card with Upgraded Animated Mascot -->
+      <div class="hero-card rounded-3xl p-8 sm:p-10 relative text-center">
+        <!-- Top Pill -->
+        <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-brand-600 via-indigo-600 to-emerald-600 text-white text-[11px] font-black tracking-wider uppercase px-5 py-1.5 rounded-full shadow-lg flex items-center gap-1.5 whitespace-nowrap">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-yellow-200 fill-yellow-200"></i>
+          <span>OpsDuct Receipts • Flat Monthly Plan</span>
+        </div>
+
+        <!-- Upgraded Living Robot Mascot with Receipt Scanner Laser -->
+        <div class="flex flex-col items-center justify-center pt-3 pb-2 mb-3 relative">
+          <div id="mascot-main" class="relative w-36 h-32 flex items-center justify-center animate-bot-float">
+            <svg viewBox="0 0 160 130" class="w-full h-full drop-shadow-md" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Soft Sky Aura -->
+              <circle cx="72" cy="68" r="46" fill="#E0F2FE" fill-opacity="0.65"/>
+
+              <!-- Antenna -->
+              <line x1="72" y1="16" x2="72" y2="28" stroke="#0EA5E9" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="72" cy="14" r="5" fill="#10B981" class="animate-pulse"/>
+
+              <!-- Robot Head -->
+              <rect x="44" y="28" width="56" height="40" rx="16" fill="#0F172A"/>
+              <rect x="52" y="38" width="40" height="20" rx="9" fill="#1E293B"/>
+
+              <!-- Blinking Eyes + Happy Smile -->
+              <g class="animate-eye-blink">
+                <circle cx="63" cy="47" r="4" fill="#38BDF8"/>
+                <circle cx="81" cy="47" r="4" fill="#38BDF8"/>
+                <circle cx="64.2" cy="45.8" r="1.3" fill="#FFFFFF"/>
+                <circle cx="82.2" cy="45.8" r="1.3" fill="#FFFFFF"/>
+              </g>
+              <path d="M67 53.5C69 55.8 75 55.8 77 53.5" stroke="#34D399" stroke-width="2" stroke-linecap="round"/>
+
+              <!-- Neck -->
+              <rect x="65" y="68" width="14" height="6" rx="2" fill="#64748B"/>
+
+              <!-- Body -->
+              <rect x="47" y="74" width="50" height="38" rx="12" fill="#0284C7"/>
+              <rect x="57" y="83" width="30" height="18" rx="5" fill="#0F172A"/>
+              <!-- Mini Sheet Bars inside Chest -->
+              <rect x="61" y="87" width="10" height="2.5" rx="1" fill="#34D399"/>
+              <rect x="74" y="87" width="9" height="2.5" rx="1" fill="#38BDF8"/>
+              <rect x="61" y="92" width="14" height="2.5" rx="1" fill="#94A3B8"/>
+              <rect x="61" y="96.5" width="22" height="2" rx="1" fill="#38BDF8" fill-opacity="0.6"/>
+
+              <!-- Left Arm -->
+              <rect x="34" y="78" width="9" height="22" rx="4.5" fill="#0369A1"/>
+
+              <!-- Right Waving Arm Holding Mini Scanner -->
+              <g class="animate-bot-wave">
+                <rect x="101" y="76" width="9" height="22" rx="4.5" fill="#0369A1"/>
+                <circle cx="105.5" cy="99" r="4" fill="#38BDF8"/>
+              </g>
+
+              <!-- Floating Paper Receipt Being Scanned -->
+              <g class="animate-float-receipt">
+                <rect x="115" y="34" width="32" height="40" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+                <line x1="121" y1="43" x2="141" y2="43" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round"/>
+                <line x1="121" y1="50" x2="137" y2="50" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"/>
+                <line x1="121" y1="56" x2="141" y2="56" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"/>
+                <line x1="121" y1="64" x2="134" y2="64" stroke="#0EA5E9" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Green Laser Scan Beam -->
+                <rect x="112" y="40" width="38" height="3" rx="1.5" fill="#10B981" class="animate-scan-laser"/>
+              </g>
+            </svg>
+          </div>
+          <div class="w-24 h-2.5 bg-slate-300 rounded-full animate-shadow-pulse -mt-1 blur-[1px]"></div>
+        </div>
+
+        <!-- Price -->
+        <div class="my-4 pb-6 border-b border-slate-100">
+          <div class="flex items-baseline justify-center gap-1.5">
+            <span class="text-5xl font-black text-slate-900 tracking-tight">$9</span>
+            <span class="text-slate-500 text-sm font-semibold">/ month</span>
+          </div>
+          <p class="text-xs text-emerald-600 font-semibold mt-2">
+            Up to 300 receipts / month • Everything included • Cancel anytime
+          </p>
+        </div>
+
+        <!-- Feature List -->
+        <ul class="text-left text-sm text-slate-700 space-y-3 mb-8 max-w-sm mx-auto">
+          <li class="flex items-start gap-2.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+            <span><strong>Up to 300 receipts / month</strong> (Telegram photo OCR + Email forwarding)</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+            <span>Extracts <strong>date, vendor, tax, amount &amp; expense category</strong> in 3 seconds</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+            <span><strong>Auto-created monthly Google Sheets tabs</strong> with live KPI summary</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+            <span><strong>Zero app logins</strong> — 100% editable in your own Google Sheet</span>
+          </li>
+        </ul>
+
+        <!-- Stripe Checkout Button -->
+        <button id="btn-checkout" onclick="handleStart()" class="w-full py-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-sm uppercase tracking-wider shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer">
+          <i id="icon-checkout" data-lucide="sparkles" class="w-4 h-4"></i>
+          <span id="text-checkout">Start Now — $9/month</span>
+        </button>
+
+        <p class="text-[11px] text-slate-400 mt-4 font-mono">
+          Powered by Stripe • Instant setup instructions sent to your email
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= COMING SOON SUITE & WAITLIST ================= -->
+  <section id="suite" class="py-20 px-6 max-w-6xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="text-xs font-mono tracking-widest text-brand-600 uppercase font-bold">OpsDuct Roadmap</span>
+      <h2 class="text-3xl font-extrabold text-slate-900 mt-2">
+        5 More Micro-Automation Tools Coming Soon
       </h2>
-      <p class="text-slate-600 text-sm mt-3" data-i18n-ms>Jimatkan ribuan ringgit kos gaji kerani biasa. Gajikan pembantu akaun digital dengan lejar masa nyata dan sifar kelewatan.</p>
-      <p class="text-slate-600 text-sm mt-3" data-i18n-en>Why pay thousands for a manual clerk? Deploy autonomous digital staff with verified scopes, real-time ledgers, and zero payroll friction.</p>
-      <p class="text-slate-600 text-sm mt-3" data-i18n-zh>无需背负数千令吉的人工全职薪水，即可拥有一位全天候无休、秒级录单的 AI 数字会计专家。</p>
+      <p class="text-slate-600 text-sm mt-3">
+        We build focused, zero-login tools one by one. Join the waitlist to vote on what launches next.
+      </p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
-      <!-- ================= PACKAGE 1: STARTER (RM39) - TRIAL 3 HARI ================= -->
-      <div class="hero-card rounded-2xl p-8 flex flex-col justify-between relative" id="card-starter">
-        <!-- Trial Badge -->
-        <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 text-white text-[11px] font-black tracking-wider uppercase px-4 py-1 rounded-full shadow-lg flex items-center gap-1.5 border border-emerald-200/40">
-          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-yellow-200 fill-yellow-200"></i>
-          <span data-i18n-ms>Percubaan Percuma 3 Hari</span>
-          <span data-i18n-en>3-Day Free Trial</span>
-          <span data-i18n-zh>3天免费试用体验</span>
-        </div>
-        <div>
-          <!-- Mascot: Solo Junior Bot -->
-          <div class="flex flex-col items-center justify-center py-2 mb-4 relative" id="mascot-wrapper-starter">
-            <div id="mascot-starter" class="relative w-24 h-24 flex items-center justify-center animate-bot-float">
-              <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-md" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <line x1="60" y1="20" x2="60" y2="30" stroke="#0EA5E9" stroke-width="3" stroke-linecap="round"/>
-                <circle cx="60" cy="18" r="4" fill="#0EA5E9" class="animate-pulse"/>
-                <rect x="35" y="30" width="50" height="36" rx="14" fill="#0F172A"/>
-                <rect x="42" y="40" width="36" height="16" rx="8" fill="#1E293B"/>
-                <circle cx="50" cy="48" r="3.5" fill="#38BDF8"/>
-                <circle cx="70" cy="48" r="3.5" fill="#38BDF8"/>
-                <rect x="54" y="66" width="12" height="6" rx="2" fill="#64748B"/>
-                <rect x="38" y="72" width="44" height="34" rx="10" fill="#0284C7"/>
-                <rect x="48" y="80" width="24" height="14" rx="4" fill="#0F172A"/>
-                <line x1="52" y1="87" x2="68" y2="87" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
-                <rect x="26" y="75" width="8" height="20" rx="4" fill="#0369A1"/>
-                <g class="animate-bot-wave">
-                  <rect x="86" y="75" width="8" height="18" rx="4" fill="#0369A1"/>
-                  <rect x="84" y="88" width="20" height="15" rx="3" fill="#D97706"/>
-                </g>
-              </svg>
-            </div>
-            <div class="w-16 h-2 bg-slate-300 rounded-full animate-shadow-pulse -mt-1 blur-[1px]"></div>
-          </div>
-
-          <div class="flex justify-between items-start mb-2">
-            <div>
-              <span class="text-xs font-mono uppercase text-brand-600 font-extrabold tracking-wider">
-                <span data-i18n-ms>Pakej 1</span>
-                <span data-i18n-en>Package 1</span>
-                <span data-i18n-zh>配套 1</span>
-              </span>
-              <h3 class="text-2xl font-extrabold text-slate-900 mt-0.5">Starter</h3>
-            </div>
-            <span class="px-2.5 py-1 rounded-full bg-brand-50 text-[11px] font-bold text-brand-700 border border-brand-200">
-              <span data-i18n-ms>1 Pengguna</span>
-              <span data-i18n-en>1 User Seat</span>
-              <span data-i18n-zh>1 位独立用户</span>
-            </span>
-          </div>
-
-          <!-- Description & Target Audience -->
-          <div class="bg-brand-50/70 border border-brand-100 rounded-xl p-3 my-3">
-            <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-brand-800 block mb-1">
-              <span data-i18n-ms>🎯 Sesuai Untuk Siapa:</span>
-              <span data-i18n-en>🎯 Best Suited For:</span>
-              <span data-i18n-zh>🎯 最适合对象：</span>
-            </span>
-            <p class="text-xs text-slate-700 leading-snug" data-i18n-ms>
-              Peniaga solo, dropship, home-bakers, gerai makan, freelancer, dan ejen jualan yang mahu rekod belanja secara santai & pantas.
-            </p>
-            <p class="text-xs text-slate-700 leading-snug" data-i18n-en>
-              Solo founders, home bakers, dropshippers, food stall owners, freelancers, and small merchants needing automated expense logs.
-            </p>
-            <p class="text-xs text-slate-700 leading-snug" data-i18n-zh>
-              一人创业者、微商、居家烘焙、自由职业者、档口老板，省去复杂软件，随手记账。
-            </p>
-          </div>
-
-          <div class="my-5 pb-5 border-b border-slate-100">
-            <div class="flex items-baseline gap-1">
-              <span class="text-4xl font-black text-slate-900">RM39</span>
-              <span class="text-slate-500 text-xs font-medium">
-                <span data-i18n-ms>/ bulan</span>
-                <span data-i18n-en>/ month</span>
-                <span data-i18n-zh>/ 每月</span>
-              </span>
-            </div>
-            <div class="text-xs text-emerald-600 font-semibold mt-1">
-              <span data-i18n-ms>Percuma 3 Hari • Caj Hari Ke-4</span>
-              <span data-i18n-en>3-Day Trial • Charges on Day 4</span>
-              <span data-i18n-zh>首3天免扣款 • 第4天自动续费</span>
-            </div>
-          </div>
-
-          <!-- Feature Breakdown -->
-          <div class="space-y-3 mb-6">
-            <div class="flex items-center gap-2 text-xs font-semibold text-slate-800 bg-slate-50 p-2.5 rounded-lg border border-slate-200">
-              <i data-lucide="receipt" class="w-4 h-4 text-brand-600"></i>
-              <span data-i18n-ms>100 resit / bulan</span>
-              <span data-i18n-en>100 receipts / month</span>
-              <span data-i18n-zh>每月额度：100 张收据</span>
-            </div>
-            <ul class="text-xs text-slate-600 space-y-2">
-              <li class="flex items-start gap-2">
-                <i data-lucide="check" class="w-4 h-4 text-brand-600 shrink-0 mt-0.5"></i>
-                <span data-i18n-ms>1 Akaun Telegram Pemilik</span>
-                <span data-i18n-en>1 Connected Telegram Account</span>
-                <span data-i18n-zh>支持 1 个 Telegram 账号绑定</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <i data-lucide="check" class="w-4 h-4 text-brand-600 shrink-0 mt-0.5"></i>
-                <span data-i18n-ms>1 Google Sheets (Template Bersih & Ringkas)</span>
-                <span data-i18n-en>1 Clean Google Sheet (Single Log View)</span>
-                <span data-i18n-zh>独享 1 个整洁的 Google 实时账目表</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <i data-lucide="check" class="w-4 h-4 text-brand-600 shrink-0 mt-0.5"></i>
-                <span data-i18n-ms>AI Auto-Extract (Tarikh, Kedai, Amaun, Kategori)</span>
-                <span data-i18n-en>AI Auto-Extract (Date, Vendor, Amount, Category)</span>
-                <span data-i18n-zh>AI 提取：日期、商家名、金额、支出类型</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-        <button id="btn-starter" onclick="handleHire('starter')" class="w-full py-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-xs uppercase tracking-wider shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
-          <i id="icon-starter" data-lucide="sparkles" class="w-4 h-4"></i>
-          <span id="text-starter" class="btn-text">
-            <span data-i18n-ms>Mulakan Trial 3 Hari</span>
-            <span data-i18n-en>Start 3-Day Free Trial</span>
-            <span data-i18n-zh>免费体验 3 天</span>
-          </span>
-        </button>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-12">
+      <div class="surface-card rounded-2xl p-5 border-dashed border-slate-300">
+        <span class="inline-block text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-700 mb-3">Coming Soon</span>
+        <h3 class="font-bold text-slate-900 text-sm">OpsDuct Invoice</h3>
+        <p class="text-xs text-slate-500 mt-1.5">Send a 1-line Telegram text and get a clean client PDF invoice in 5 seconds.</p>
       </div>
 
-      <!-- ================= PACKAGE 2: PRO (RM79) - PALING POPULAR ================= -->
-      <div class="surface-card rounded-2xl p-8 flex flex-col justify-between border-indigo-200 relative shadow-md" id="card-pro">
-        <!-- Popular Badge -->
-        <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-indigo-600 to-brand-600 text-white text-[11px] font-black tracking-wider uppercase px-4 py-1 rounded-full shadow-md flex items-center gap-1.5">
-          <i data-lucide="flame" class="w-3.5 h-3.5 text-amber-200 fill-amber-200"></i>
-          <span data-i18n-ms>Paling Sesuai SME</span>
-          <span data-i18n-en>Most Popular for SMEs</span>
-          <span data-i18n-zh>中小商户最佳首选</span>
-        </div>
-        <div>
-          <!-- Mascot: Senior Team -->
-          <div class="flex flex-col items-center justify-center py-2 mb-4 relative" id="mascot-wrapper-pro">
-            <div id="mascot-pro" class="flex items-center justify-center gap-2">
-              <div class="relative w-14 h-16 animate-bot-float">
-                <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <line x1="60" y1="20" x2="60" y2="30" stroke="#6366F1" stroke-width="3" stroke-linecap="round"/>
-                  <circle cx="60" cy="18" r="4" fill="#6366F1"/>
-                  <rect x="35" y="30" width="50" height="36" rx="14" fill="#0F172A"/>
-                  <rect x="42" y="40" width="36" height="16" rx="8" fill="#1E293B"/>
-                  <circle cx="50" cy="48" r="3.5" fill="#6366F1"/>
-                  <circle cx="70" cy="48" r="3.5" fill="#6366F1"/>
-                  <rect x="38" y="72" width="44" height="34" rx="10" fill="#4F46E5"/>
-                </svg>
-              </div>
-              <div class="relative w-14 h-16 animate-bot-float-delayed">
-                <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <line x1="60" y1="22" x2="60" y2="32" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>
-                  <circle cx="60" cy="20" r="4" fill="#10B981"/>
-                  <rect x="35" y="32" width="50" height="34" rx="14" fill="#0F172A"/>
-                  <rect x="42" y="41" width="36" height="15" rx="7.5" fill="#1E293B"/>
-                  <circle cx="50" cy="48.5" r="3.5" fill="#10B981"/>
-                  <circle cx="70" cy="48.5" r="3.5" fill="#10B981"/>
-                  <rect x="38" y="72" width="44" height="34" rx="10" fill="#059669"/>
-                </svg>
-              </div>
-            </div>
-            <div class="w-20 h-2 bg-slate-300 rounded-full animate-shadow-pulse -mt-1 blur-[1px]"></div>
-          </div>
-
-          <div class="flex justify-between items-start mb-2">
-            <div>
-              <span class="text-xs font-mono uppercase text-indigo-600 font-extrabold tracking-wider">
-                <span data-i18n-ms>Pakej 2</span>
-                <span data-i18n-en>Package 2</span>
-                <span data-i18n-zh>配套 2</span>
-              </span>
-              <h3 class="text-2xl font-extrabold text-slate-900 mt-0.5">Pro Growth</h3>
-            </div>
-            <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-[11px] font-bold text-indigo-700 border border-indigo-200">
-              <span data-i18n-ms>Sehingga 3 Pekerja</span>
-              <span data-i18n-en>Up to 3 Staff</span>
-              <span data-i18n-zh>支持最多 3 名员工</span>
-            </span>
-          </div>
-
-          <!-- Description & Target Audience -->
-          <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl p-3 my-3">
-            <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-indigo-800 block mb-1">
-              <span data-i18n-ms>🎯 Sesuai Untuk Siapa:</span>
-              <span data-i18n-en>🎯 Best Suited For:</span>
-              <span data-i18n-zh>🎯 最适合对象：</span>
-            </span>
-            <p class="text-xs text-slate-700 leading-snug" data-i18n-ms>
-              Butik fesyen, kafe, restoran, bengkel, klinik, dan agensi servis yang mempunyai staf untuk buat belian harian.
-            </p>
-            <p class="text-xs text-slate-700 leading-snug" data-i18n-en>
-              Boutiques, cafes, restaurants, auto workshops, and service agencies with staff making regular purchases.
-            </p>
-            <p class="text-xs text-slate-700 leading-snug" data-i18n-zh>
-              精品店、餐饮咖啡厅、维修工坊、诊所、需要店员协助报销录单的中小型团队。
-            </p>
-          </div>
-
-          <div class="my-5 pb-5 border-b border-slate-100">
-            <div class="flex items-baseline gap-1">
-              <span class="text-4xl font-black text-slate-900">RM79</span>
-              <span class="text-slate-500 text-xs font-medium">
-                <span data-i18n-ms>/ bulan</span>
-                <span data-i18n-en>/ month</span>
-                <span data-i18n-zh>/ 每月</span>
-              </span>
-            </div>
-            <div class="text-xs text-indigo-600 font-semibold mt-1">
-              <span data-i18n-ms>Multi-User • Auto Folder Google Drive</span>
-              <span data-i18n-en>Multi-User • Auto Google Drive Vault</span>
-              <span data-i18n-zh>多人协作 • 自动收据云端按月归档</span>
-            </div>
-          </div>
-
-          <!-- Feature Breakdown -->
-          <div class="space-y-3 mb-6">
-            <div class="flex items-center gap-2 text-xs font-semibold text-slate-800 bg-slate-50 p-2.5 rounded-lg border border-slate-200">
-              <i data-lucide="receipt" class="w-4 h-4 text-indigo-600"></i>
-              <span data-i18n-ms>300 resit / bulan</span>
-              <span data-i18n-en>300 receipts / month</span>
-              <span data-i18n-zh>每月额度：300 张收据</span>
-            </div>
-            <ul class="text-xs text-slate-600 space-y-2">
-              <li class="flex items-start gap-2">
-                <i data-lucide="check" class="w-4 h-4 text-indigo-600 shrink-0 mt-0.5"></i>
-                <span data-i18n-ms>Sambung sehingga 3 akaun Telegram staf</span>
-                <span data-i18n-en>Link up to 3 staff Telegram accounts</span>
-                <span data-i18n-zh>支持最多 3 位店员/合伙人同时提交</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <i data-lucide="check" class="w-4 h-4 text-indigo-600 shrink-0 mt-0.5"></i>
-                <span data-i18n-ms>Label automatik: "Direkod Oleh [Nama Staf]"</span>
-                <span data-i18n-en>Auto-tag: "Submitted By [Staff Name]"</span>
-                <span data-i18n-zh>自动记录员工标记，报销明细一目了然</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <i data-lucide="check" class="w-4 h-4 text-indigo-600 shrink-0 mt-0.5"></i>
-                <span data-i18n-ms>Simpanan salinan gambar resit bulanan di Google Drive</span>
-                <span data-i18n-en>Monthly Google Drive receipt photo archives</span>
-                <span data-i18n-zh>原始收据图片自动按月同步储存至云盘</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-        <button id="btn-pro" onclick="handleHire('pro')" class="w-full py-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs uppercase tracking-wider shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
-          <i id="icon-pro" data-lucide="zap" class="w-4 h-4"></i>
-          <span id="text-pro" class="btn-text">
-            <span data-i18n-ms>Langgan Pakej Pro (RM79)</span>
-            <span data-i18n-en>Deploy Pro Growth (RM79)</span>
-            <span data-i18n-zh>选购 Pro 配套 (RM79)</span>
-          </span>
-        </button>
+      <div class="surface-card rounded-2xl p-5 border-dashed border-slate-300">
+        <span class="inline-block text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-700 mb-3">Coming Soon</span>
+        <h3 class="font-bold text-slate-900 text-sm">OpsDuct Orders</h3>
+        <p class="text-xs text-slate-500 mt-1.5">Extract SKUs, quantities, and totals from supplier PO PDFs into Sheets.</p>
       </div>
 
-      <!-- ================= PACKAGE 3: PREMIUM (RM99) - WHITELABEL ================= -->
-      <div class="surface-card rounded-2xl p-8 flex flex-col justify-between border-slate-300 relative" id="card-premium">
-        <!-- Whitelabel Badge -->
-        <div class="absolute -top-3.5 right-6 bg-slate-900 text-amber-300 text-[10px] font-extrabold tracking-widest uppercase px-3 py-1 rounded-full shadow-sm border border-slate-700">
-          <span data-i18n-ms>Whitelabel Custom</span>
-          <span data-i18n-en>Whitelabel Custom</span>
-          <span data-i18n-zh>专属定制独立品牌</span>
-        </div>
-        <div>
-          <!-- Mascot: Executive Bot -->
-          <div class="flex flex-col items-center justify-center py-2 mb-4 relative">
-            <div class="relative w-20 h-20 flex items-center justify-center animate-bot-float">
-              <div class="w-14 h-16 bg-slate-900 border-2 border-amber-400 rounded-2xl flex flex-col items-center justify-center shadow-lg">
-                <span class="text-[9px] font-mono font-extrabold text-white tracking-wider bg-amber-600 px-1 rounded">VIP</span>
-                <span class="text-[10px] text-amber-300 font-bold mt-1">BOT</span>
-              </div>
-            </div>
-            <div class="w-16 h-2 bg-slate-300 rounded-full animate-shadow-pulse -mt-1 blur-[1px]"></div>
-          </div>
-
-          <div class="flex justify-between items-start mb-2">
-            <div>
-              <span class="text-xs font-mono uppercase text-amber-600 font-extrabold tracking-wider">
-                <span data-i18n-ms>Pakej 3</span>
-                <span data-i18n-en>Package 3</span>
-                <span data-i18n-zh>配套 3</span>
-              </span>
-              <h3 class="text-2xl font-extrabold text-slate-900 mt-0.5">Premium</h3>
-            </div>
-            <span class="px-2.5 py-1 rounded-full bg-amber-50 text-[11px] font-bold text-amber-800 border border-amber-200">
-              <span data-i18n-ms>Multi-User Tanpa Had</span>
-              <span data-i18n-en>Unlimited Staff</span>
-              <span data-i18n-zh>无限制团队成员</span>
-            </span>
-          </div>
-
-          <!-- Description & Target Audience -->
-          <div class="bg-amber-50/70 border border-amber-100 rounded-xl p-3 my-3">
-            <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-800 block mb-1">
-              <span data-i18n-ms>🎯 Sesuai Untuk Siapa:</span>
-              <span data-i18n-en>🎯 Best Suited For:</span>
-              <span data-i18n-zh>🎯 最适合对象：</span>
-            </span>
-            <p class="text-xs text-slate-700 leading-snug" data-i18n-ms>
-              Syarikat Sdn Bhd, francais, entiti korporat, atau pengasas yang mahu bot khas dengan nama & logo syarikat sendiri.
-            </p>
-            <p class="text-xs text-slate-700 leading-snug" data-i18n-en>
-              Sdn Bhd companies, established businesses, and founders wanting their own branded bot with custom logo & setup.
-            </p>
-            <p class="text-xs text-slate-700 leading-snug" data-i18n-zh>
-              中大型公司、连锁品牌，希望拥有专属公司名称和企业 Logo 的定制机器人。
-            </p>
-          </div>
-
-          <div class="my-5 pb-5 border-b border-slate-100">
-            <div class="flex items-baseline gap-1">
-              <span class="text-4xl font-black text-slate-900">RM99</span>
-              <span class="text-slate-500 text-xs font-medium">
-                <span data-i18n-ms>/ bulan</span>
-                <span data-i18n-en>/ month</span>
-                <span data-i18n-zh>/ 每月</span>
-              </span>
-            </div>
-            <div class="text-xs text-amber-700 font-semibold mt-1">
-              <span data-i18n-ms>Whitelabel Custom Bot Sendiri</span>
-              <span data-i18n-en>Custom Whitelabel Bot Branding</span>
-              <span data-i18n-zh>专属独立 Bot 机器人与 VIP 协助</span>
-            </div>
-          </div>
-
-          <!-- Feature Breakdown -->
-          <div class="space-y-3 mb-6">
-            <div class="flex items-center gap-2 text-xs font-semibold text-slate-800 bg-slate-50 p-2.5 rounded-lg border border-slate-200">
-              <i data-lucide="receipt" class="w-4 h-4 text-amber-600"></i>
-              <span data-i18n-ms>500 resit / bulan</span>
-              <span data-i18n-en>500 receipts / month</span>
-              <span data-i18n-zh>每月额度：500 张收据</span>
-            </div>
-            <ul class="text-xs text-slate-600 space-y-2">
-              <li class="flex items-start gap-2">
-                <i data-lucide="check" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
-                <span data-i18n-ms>Custom Bot: Nama & Logo perniagaan anda (cth: @SyarikatAnda_Bot)</span>
-                <span data-i18n-en>Custom Bot: Your company name & logo (e.g. @YourCompany_Bot)</span>
-                <span data-i18n-zh>定制机器人：使用您公司的品牌名与 Logo</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <i data-lucide="check" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
-                <span data-i18n-ms>Pengurusan staf tanpa had (Tiada sekatan bilangan pekerja)</span>
-                <span data-i18n-en>Unlimited staff accounts integration</span>
-                <span data-i18n-zh>支持无限多名员工接入，适合多门店协作</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <i data-lucide="check" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
-                <span data-i18n-ms>Sokongan VIP 1-on-1 terus daripada pembangun sistem</span>
-                <span data-i18n-en>1-on-1 VIP Direct Engineering Support</span>
-                <span data-i18n-zh>创始人一对一技术配置与 VIP 优先支持</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-        <button id="btn-premium" onclick="handleHire('premium')" class="w-full py-4 rounded-xl bg-slate-900 hover:bg-black text-white font-extrabold text-xs uppercase tracking-wider shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
-          <i id="icon-premium" data-lucide="crown" class="w-4 h-4 text-amber-400"></i>
-          <span id="text-premium" class="btn-text">
-            <span data-i18n-ms>Langgan Premium (RM99)</span>
-            <span data-i18n-en>Deploy Premium (RM99)</span>
-            <span data-i18n-zh>选购 Premium 定制配套 (RM99)</span>
-          </span>
-        </button>
+      <div class="surface-card rounded-2xl p-5 border-dashed border-slate-300">
+        <span class="inline-block text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-700 mb-3">Coming Soon</span>
+        <h3 class="font-bold text-slate-900 text-sm">OpsDuct Leads</h3>
+        <p class="text-xs text-slate-500 mt-1.5">AI lead qualification and instant auto-replies so warm inquiries never go cold.</p>
       </div>
+
+      <div class="surface-card rounded-2xl p-5 border-dashed border-slate-300">
+        <span class="inline-block text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-700 mb-3">Coming Soon</span>
+        <h3 class="font-bold text-slate-900 text-sm">OpsDuct Hire</h3>
+        <p class="text-xs text-slate-500 mt-1.5">Screen incoming resumes and rank top applicants automatically in Sheets.</p>
+      </div>
+
+      <div class="surface-card rounded-2xl p-5 border-dashed border-slate-300">
+        <span class="inline-block text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-700 mb-3">Coming Soon</span>
+        <h3 class="font-bold text-slate-900 text-sm">OpsDuct Support</h3>
+        <p class="text-xs text-slate-500 mt-1.5">Turn repetitive customer emails into ready-to-send AI draft replies.</p>
+      </div>
+    </div>
+
+    <!-- Waitlist Box -->
+    <div class="max-w-lg mx-auto bg-white border border-slate-200 rounded-2xl p-6 text-center shadow-sm">
+      <h3 class="font-bold text-slate-900 text-base">Get Early Access to Upcoming Modules</h3>
+      <p class="text-xs text-slate-500 mt-1">No spam. We only email when a new micro-tool goes live.</p>
+      <form id="waitlist-form" class="mt-4 flex flex-col sm:flex-row gap-2.5">
+        <input
+          type="email"
+          id="waitlist-email"
+          required
+          placeholder="you@example.com"
+          class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-500"
+        />
+        <button type="submit" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-black text-white font-bold text-xs uppercase tracking-wider transition-all cursor-pointer">
+          Join Waitlist
+        </button>
+      </form>
+      <p id="waitlist-msg" class="hidden text-xs font-semibold text-emerald-600 mt-3">
+        ✅ You're on the OpsDuct early-access list!
+      </p>
     </div>
   </section>
 
   <!-- ================= FOOTER ================= -->
-  <footer class="py-12 bg-slate-50 border-t border-slate-200 text-center text-xs text-slate-500">
-    <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+  <footer class="py-10 bg-white border-t border-slate-200 text-xs text-slate-500">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex items-center gap-2 font-mono text-slate-600 font-semibold">
-        <span class="w-2 h-2 rounded-full bg-brand-500"></span>
-        <span>VORTEX AI ECOSYSTEM © 2025. ALL RIGHTS RESERVED.</span>
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span>OPSDUCT © 2026. ALL RIGHTS RESERVED.</span>
       </div>
       <div class="flex items-center gap-6">
-        <a href="#pricing" class="hover:text-brand-600 transition-colors">
-          <span data-i18n-ms>Pakej Staf</span>
-          <span data-i18n-en>Staffing Packages</span>
-          <span data-i18n-zh>配套方案</span>
-        </a>
-        <a href="#" class="hover:text-brand-600 transition-colors">
-          <span data-i18n-ms>Penafian Perakaunan</span>
-          <span data-i18n-en>Accounting Disclaimer</span>
-          <span data-i18n-zh>免责声明</span>
-        </a>
-        <a href="#" class="hover:text-brand-600 transition-colors">
-          <span data-i18n-ms>Dasar Privasi</span>
-          <span data-i18n-en>Privacy Policy</span>
-          <span data-i18n-zh>隐私条款</span>
-        </a>
+        <a href="#pricing" class="hover:text-brand-600 transition-colors">Pricing</a>
+        <a href="#suite" class="hover:text-brand-600 transition-colors">Roadmap</a>
+        <a href="mailto:hello@opsduct.com" class="hover:text-brand-600 transition-colors font-semibold text-slate-700">hello@opsduct.com</a>
       </div>
     </div>
   </footer>
 
-  <!-- ================= JAVASCRIPT & INTERACTIONS ================= -->
+  <!-- ================= JAVASCRIPT ================= -->
   <script>
     lucide.createIcons();
 
-    // Production Stripe Payment Links
-    const stripeLinks = {
-      'starter': 'https://buy.stripe.com/dRm5kFfjybeqayicNc1sQ0q',
-      'pro': 'https://buy.stripe.com/fZu5kF2wM82e8qaeVk1sQ0m',
-      'premium': 'https://buy.stripe.com/7sYfZjefu4Q221M28y1sQ0n'
-    };
+    const STRIPE_CHECKOUT_URL = 'https://buy.stripe.com/aFa7sNefu96i5dYdRg1sQ0s';
+    // Optional: paste your Make.com Webhook URL inside "" if you want waitlist emails saved automatically
+    const WAITLIST_WEBHOOK_URL = '';
 
-    let currentLang = 'ms';
-
-    function switchLanguage(lang) {
-      currentLang = lang;
-      const body = document.getElementById('page-body');
-      const btnMs = document.getElementById('btn-lang-ms');
-      const btnEn = document.getElementById('btn-lang-en');
-      const btnZh = document.getElementById('btn-lang-zh');
-
-      body.classList.remove('lang-en', 'lang-zh');
-      [btnMs, btnEn, btnZh].forEach(b => {
-        b.classList.remove('bg-white', 'text-brand-600', 'shadow-sm');
-        b.classList.add('text-slate-500');
-      });
-
-      if (lang === 'en') {
-        body.classList.add('lang-en');
-        document.documentElement.setAttribute('lang', 'en');
-        btnEn.classList.add('bg-white', 'text-brand-600', 'shadow-sm');
-        btnEn.classList.remove('text-slate-500');
-      } else if (lang === 'zh') {
-        body.classList.add('lang-zh');
-        document.documentElement.setAttribute('lang', 'zh');
-        btnZh.classList.add('bg-white', 'text-brand-600', 'shadow-sm');
-        btnZh.classList.remove('text-slate-500');
-      } else {
-        document.documentElement.setAttribute('lang', 'ms');
-        btnMs.classList.add('bg-white', 'text-brand-600', 'shadow-sm');
-        btnMs.classList.remove('text-slate-500');
-      }
-      lucide.createIcons();
-    }
-
-    function handleHire(tier) {
-      if (!stripeLinks[tier]) return;
-      const button = document.getElementById(`btn-${tier}`);
-      const mascot = document.getElementById(`mascot-${tier}`);
-      const icon = document.getElementById(`icon-${tier}`);
-      const text = document.getElementById(`text-${tier}`);
-
-      if (!button) return;
+    function handleStart() {
+      const btn = document.getElementById('btn-checkout');
+      const icon = document.getElementById('icon-checkout');
+      const text = document.getElementById('text-checkout');
+      const mascot = document.getElementById('mascot-main');
 
       if (icon) {
         icon.setAttribute('data-lucide', 'unlock');
         lucide.createIcons();
       }
-
-      button.classList.remove('bg-brand-600', 'hover:bg-brand-700', 'bg-indigo-600', 'hover:bg-indigo-700', 'bg-slate-900', 'hover:bg-black');
-      button.classList.add('bg-emerald-600', 'text-white', 'shadow-emerald-500/25');
-
-      if (text) {
-        if (currentLang === 'zh') {
-          text.innerText = '正在启动... 正在跳转至 Stripe 安全结账页面...';
-        } else if (currentLang === 'en') {
-          text.innerText = 'Unlocked! Redirecting to Stripe Checkout...';
-        } else {
-          text.innerText = 'Membuka Kunci... Mengalihkan ke Stripe...';
-        }
+      if (btn) {
+        btn.classList.remove('bg-brand-600', 'hover:bg-brand-700');
+        btn.classList.add('bg-emerald-600');
       }
-
+      if (text) {
+        text.innerText = 'Unlocked! Redirecting to Stripe...';
+      }
       if (mascot) {
         mascot.classList.remove('animate-bot-float');
         mascot.classList.add('jumping-joy');
       }
 
       setTimeout(() => {
-        window.location.href = stripeLinks[tier];
-      }, 1200);
+        window.location.href = STRIPE_CHECKOUT_URL;
+      }, 950);
     }
 
-    function openVoiceflowChat() {
-      if (window.voiceflow && window.voiceflow.chat) {
-        window.voiceflow.chat.open();
-      } else {
-        if (currentLang === 'zh') {
-          alert("正在加载 Vortex AI Core... 请点击右下角蓝色聊天气泡开始咨询！");
-        } else if (currentLang === 'en') {
-          alert("Initializing Vortex AI Core... Click the blue chat bubble at the bottom right!");
-        } else {
-          alert("Memulakan Vortex AI Core... Sila klik gelembung sembang di sudut kanan bawah!");
+    document.getElementById('waitlist-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const input = document.getElementById('waitlist-email');
+      const msg = document.getElementById('waitlist-msg');
+
+      if (WAITLIST_WEBHOOK_URL) {
+        try {
+          await fetch(WAITLIST_WEBHOOK_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: input.value, source: 'opsduct-waitlist' })
+          });
+        } catch (err) {
+          console.error(err);
         }
       }
-    }
-  </script>
 
-  <!-- Official Voiceflow Web Chat Widget Embed -->
-  <script type="text/javascript">
-    (function(d, t) {
-        var v = d.createElement(t), s = d.getElementsByTagName(t)[0];
-        v.onload = function() {
-          window.voiceflow.chat.load({
-            verify: { projectID: '6ae9c03465ecd9bbb861f769' },
-            url: 'https://general-runtime.voiceflow.com',
-            voice: { url: 'https://runtime-api.voiceflow.com' }
-          });
-        }
-        v.src = 'https://cdn.voiceflow.com/widget-next/bundle.mjs'; v.type = 'text/javascript'; s.parentNode.insertBefore(v, s);
-    })(document, 'script');
+      input.value = '';
+      msg.classList.remove('hidden');
+    });
   </script>
 </body>
 </html>
